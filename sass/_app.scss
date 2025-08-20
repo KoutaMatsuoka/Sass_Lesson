@@ -1,0 +1,89 @@
+@use 'mixin' as mix;
+@use 'variable' as var;
+
+.style{
+  display: block;
+  width: 400px;
+}
+
+.header{
+  background-color: var.$navy;
+  @include mix.edge();
+
+  &__box{
+    height: 60px;
+    width: 160px;
+    padding-top: 20px;
+    padding-left: 220px;
+    
+    &__bg{
+      display: flex;
+      padding: 10px;
+      background-color: var.$white;
+
+      & > li{
+        height: 40px;
+        width: 40px;
+        margin-left: 10px;
+
+        &:first-child{
+          margin-left: 0;
+        }
+      }
+    }
+  }
+}
+
+.body{
+
+  &__layout{
+    display: flex;
+    height: 250px;
+  }
+
+  &__sidebar{
+    background-color: var.$green;
+
+    width: 150px;
+  }
+
+  &__main{
+    background-color: var.$red;
+    width: 250px;
+  }
+
+  &__box{
+    margin-top: 40px;
+    margin-left: 40px;
+
+    & > li{
+      height: 40px;
+      width: 140px;
+      margin-top: 10px;
+      border: 5px solid var.$white;
+
+      &:first-child{
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+.footer{
+  background-color: var.$brown;
+  @include mix.edge();
+}
+
+ul {
+  padding-left: 0;
+  & > li {
+    list-style: none;
+    @each $className in var.$classNames {
+      $index_key: index(var.$classNames, $className);
+
+      &.btn_#{$className} {
+        background-color: nth(var.$buttonColor, $index_key);
+      }
+    }
+  }
+}
